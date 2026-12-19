@@ -28,12 +28,10 @@ public class GestionFacture {
         afficherFacture(nom, prix, quantite, typeClient);
     }
 
-
     public static String normaliserNomProduit(String nom) {
 
         return nom.trim();
     }
-
 
     public static boolean verifierDonnees(
             String nom, double prix,
@@ -45,13 +43,11 @@ public class GestionFacture {
                 && tauxRemiseClient >= 0;
     }
 
-
     public static double calculerMontantInitial(
             double prix, int quantite) {
 
         return prix * quantite;
     }
-
 
     public static double determinerTauxRemiseCommerciale(
             double montant) {
@@ -74,7 +70,6 @@ public class GestionFacture {
         }
     }
 
-
     public static double determinerTauxRemiseClient(
             String typeClient) {
 
@@ -96,38 +91,29 @@ public class GestionFacture {
         }
     }
 
-
     public static double calculerRemise(
             double montant, double taux) {
 
         return montant * taux / 100;
     }
 
-
     public static void afficherFacture(
             String nom, double prix,
             int quantite, String typeClient) {
 
-        double montantInitial =
-                calculerMontantInitial(prix, quantite);
+        double montantInitial = calculerMontantInitial(prix, quantite);
 
-        double tauxCommercial =
-                determinerTauxRemiseCommerciale(montantInitial);
+        double tauxCommercial = determinerTauxRemiseCommerciale(montantInitial);
 
-        double tauxClient =
-                determinerTauxRemiseClient(typeClient);
+        double tauxClient = determinerTauxRemiseClient(typeClient);
 
-        double remiseCommerciale =
-                calculerRemise(montantInitial, tauxCommercial);
+        double remiseCommerciale = calculerRemise(montantInitial, tauxCommercial);
 
-        double remiseClient =
-                calculerRemise(montantInitial, tauxClient);
+        double remiseClient = calculerRemise(montantInitial, tauxClient);
 
-        double totalRemises =
-                remiseCommerciale + remiseClient;
+        double totalRemises = remiseCommerciale + remiseClient;
 
-        double montantFinal =
-                montantInitial - totalRemises;
+        double montantFinal = montantInitial - totalRemises;
 
         System.out.println("========== FACTURE ==========");
 
